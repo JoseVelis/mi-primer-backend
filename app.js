@@ -175,6 +175,36 @@ app.delete("/peliculas/:id", (req, res) => {
 
 
 
+// Endpoint para buscar película por título
+app.get("/peliculas/buscar/:titulo", (req, res) => {
+  try {
+    const titulo = req.params.titulo;
+    const moviesPath = path.join(__dirname, "data", "movies.json");
+    const moviesData = fs.readFileSync(moviesPath, "utf8");
+    const movies = JSON.parse(moviesData);
+    
+    const movieFound = movies.find(movie => 
+      movie.title.toLowerCase().includes(titulo.toLowerCase())
+    );
+
+    if (!movieFound) {
+      return res.status(404).json({ error: "Película no encontrada" });
+    }
+
+    res.json({
+      titulo: movieFound.title,
+      año: movieFound.year,
+      género: movieFound.genre,
+      director: movieFound.director,
+      sinopsis: movieFound.plot
+    });
+
+  } catch (error) {
+    console.error("Error al buscar película:", error);
+    res.status(500).json({ error: "Error interno del servidor" });
+  }
+});
+
 /* POST
 cuando creamos un endpoint de tipo POST, se espera que el cliente nos envie informacion
 el cliente nos envia la informacion en el body con formato JSON */
