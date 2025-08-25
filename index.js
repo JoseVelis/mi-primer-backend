@@ -1,10 +1,12 @@
-import express from "express" 
+import express from "express";
 import { logRequest } from "./middlewares/logger.js";
-const app = express ();
+
+const app = express();
+
 app.use(logRequest);
-app.listen(3000, () => console.log("estoy vivo"))
-app.get( "/", (req, res) => ){
-    res.json({message})
-}
 
+app.get("/", (req, res) => {
+  res.json({ message: "Hola mundo" });
+});
 
+app.listen(3000, () => console.log("estoy vivo"));
